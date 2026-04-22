@@ -1,0 +1,15 @@
+{
+  "name": "offbeat-supervisor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Single-command runner for Offbeat client, API, and ML service",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "scripts": {
+    "deps": "npm --prefix api install && npm --prefix client install",
+    "py:deps": "python -m pip install flask pandas scikit-learn sentence-transformers",
+    "start": "npm run deps && npm run py:deps && concurrently -n API,CLIENT,ML -c blue,green,magenta \"npm --prefix api run dev\" \"npm --prefix client run dev -- --host\" \"python ml/tourism_knn_api.py\"",
+    "start:fast": "concurrently -n API,CLIENT,ML -c blue,green,magenta \"npm --prefix api run dev\" \"npm --prefix client run dev -- --host\" \"python ml/tourism_knn_api.py\""
+  }
+}

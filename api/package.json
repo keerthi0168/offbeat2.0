@@ -1,0 +1,45 @@
+{
+  "name": "airbnb-api",
+  "version": "1.0.0",
+  "description": "API for airbnb clone app",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed:places": "node scripts/seedPlaces.js",
+    "convert:csv": "node scripts/convertCSVtoPlaces.js",
+    "seed:converted": "node scripts/seedConverted.js",
+    "train:tourism": "node scripts/trainTourismModel.js",
+    "train:tourism:enhanced": "node scripts/trainEnhancedTourismModel.js",
+    "extract:raw": "node scripts/extractRawDataset.js",
+    "evaluate:chatbot": "node scripts/evaluateChatbotDataset.js"
+  },
+  "keywords": [
+    "api",
+    "backend"
+  ],
+  "author": "rahul4019",
+  "license": "ISC",
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^1.35.0",
+    "cookie-parser": "^1.4.6",
+    "cookie-session": "^2.0.0",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "image-downloader": "^4.3.0",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^6.9.0",
+    "multer": "^1.4.5-lts.1",
+    "multer-storage-cloudinary": "^4.0.0",
+    "mysql2": "^3.16.1",
+    "offbeat-supervisor": "file:..",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
